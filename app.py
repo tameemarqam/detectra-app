@@ -10,12 +10,22 @@ st.title("🛡️ DETECTRA")
 st.caption("Intelligent UPI Fraud Detection & Prevention — academic prototype")
 st.warning("Academic demonstration only. Uses synthetic data; not connected to UPI, NPCI, banks or payment networks.")
 
+import subprocess
+
 required = ["models/logistic_regression.joblib", "models/decision_tree.joblib",
             "models/random_forest.joblib", "models/isolation_forest.joblib",
             "models/metrics.json"]
-if not all(os.path.exists(p) for p in required):
-    st.error("Models not found. Run the setup and training commands in README.md first.")
-    st.stop()
+
+# Auto-retrain if models are missing OR if we are on Streamlit Cloud (to fix version mismatch)
+if not all(os.path.exists(p) for p in required) or os.environ.get("STREAMLIT_SERVER_PORT"):
+    st.info("Setting up models for the first time... This takes 10 seconds.")
+    with st.spinner("Training models..."):
+        # Generate data if missing
+        if not os.path.exists("data/transactions.csv"):
+            subprocess.run(["python", "generate_data.py"], check=True)
+        # Train models
+        subprocess.run(["python", "train_model.py"], check=True)
+    st.rerun() # Refresh the page once training is done
 
 with open("models/metrics.json") as f:
     metrics = json.load(f)
