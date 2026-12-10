@@ -7,8 +7,8 @@ import plotly.express as px
 
 st.set_page_config(page_title="DETECTRA | UPI Fraud Detection", page_icon="🛡️", layout="wide")
 st.title("🛡️ DETECTRA")
-st.caption("Intelligent UPI Fraud Detection & Prevention — academic prototype")
-st.warning("Academic demonstration only. Uses synthetic data; not connected to UPI, NPCI, banks or payment networks.")
+st.caption("Intelligent UPI Fraud Detection & Prevention — prototype")
+st.warning("Uses synthetic data; not connected to UPI, NPCI, banks or payment networks.")
 
 import subprocess
 
