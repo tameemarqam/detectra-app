@@ -40,7 +40,7 @@ if page == "Dashboard":
     c1, c2, c3 = st.columns(3)
     c1.metric("Algorithms", "4")
     c2.metric("Analysed in this session", len(st.session_state.history))
-    c3.metric("Data type", "Synthetic demo")
+    c3.metric("Data type", "Synthetic dataset")
     st.markdown("### Detection workflow")
     st.write("Transaction input → feature extraction → ML model → risk assessment → review / alert.")
     st.info("Use the Analyse Transaction page to test a transaction. Use Model Performance to compare the four algorithms.")
